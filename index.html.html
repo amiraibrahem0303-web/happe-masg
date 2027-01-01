@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 عاماً من السند والحب | إلى أختي</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8e3b46;
+            --secondary: #d4a373;
+            --bg-cream: #fdf8f5;
+            --text-dark: #2b211e;
+            --gold-gradient: linear-gradient(135deg, #d4a373 0%, #faedcd 50%, #d4a373 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: radial-gradient(#d4a373 0.6px, transparent 0.6px);
+            background-size: 24px 24px;
+        }
+
+        /* شاشة الظرف الافتتاحية */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #2b191d 0%, #5c2731 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.08);
+        }
+
+        .envelope-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 163, 115, 0.4);
+            padding: 40px 30px;
+            border-radius: 24px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .heart-seal {
+            width: 75px;
+            height: 75px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: #5c2731;
+            box-shadow: 0 0 25px rgba(212, 163, 115, 0.6);
+        }
+
+        .intro-title {
+            color: #faedcd;
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .intro-sub {
+            color: #e6ccb2;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .open-btn {
+            background: var(--gold-gradient);
+            color: #3d1820;
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 25px rgba(212, 163, 115, 0.4);
+        }
+
+        .open-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 163, 115, 0.6);
+        }
+
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* زر الموسيقى العائم */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: #fff;
+            border: 2px solid var(--secondary);
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(142, 59, 70, 0.3);
+        }
+
+        /* الهيدر */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(142, 59, 70, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(142, 59, 70, 0.3);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .main-heading {
+            font-family: 'Amiri', serif;
+            font-size: 2.6rem;
+            color: var(--primary);
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+        .sub-heading {
+            color: #6d5955;
+            font-size: 1.1rem;
+        }
+
+        /* عداد الـ 19 سنة */
+        .counter-box {
+            background: #fff;
+            border: 1px solid rgba(212, 163, 115, 0.5);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 35px rgba(142, 59, 70, 0.08);
+            text-align: center;
+        }
+
+        .counter-title {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .time-unit {
+            background: var(--bg-cream);
+            padding: 15px 5px;
+            border-radius: 14px;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+        }
+
+        .time-num {
+            display: block;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .time-label {
+            font-size: 0.85rem;
+            color: #6d5955;
+        }
+
+        /* بطاقة الرسالة الطويلة */
+        .letter-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px 32px;
+            box-shadow: 0 15px 45px rgba(43, 33, 30, 0.07);
+            border-top: 6px solid var(--primary);
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .letter-greeting {
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 1px dashed rgba(212, 163, 115, 0.6);
+            padding-bottom: 12px;
+        }
+
+        .letter-body p {
+            font-size: 1.12rem;
+            line-height: 2;
+            color: #3a2e2b;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* قسم ذكرى الأب الراحل */
+        .dad-tribute {
+            background: linear-gradient(135deg, #fdf3eb 0%, #faedcd 100%);
+            border-right: 4px solid var(--primary);
+            padding: 22px 24px;
+            border-radius: 16px;
+            margin: 28px 0;
+        }
+
+        .dad-tribute p {
+            margin-bottom: 0 !important;
+            color: #4a252c !important;
+            font-weight: 600;
+        }
+
+        /* التوقيع */
+        .signature-box {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e4dc;
+        }
+
+        .signature-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* زر إرسال عناق افتراضي */
+        .hug-section {
+            text-align: center;
+        }
+
+        .hug-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(142, 59, 70, 0.25);
+        }
+
+        .hug-btn:hover {
+            background: #732d37;
+            transform: translateY(-2px);
+        }
+
+        /* القلوب المتطايرة */
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            pointer-events: none;
+            animation: riseUp 4s ease-in forwards;
+            z-index: 999;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+        }
+
+        @media (max-width: 500px) {
+            .main-heading { font-size: 2rem; }
+            .letter-card { padding: 28px 20px; }
+            .letter-body p { font-size: 1.02rem; line-height: 1.9; }
+            .time-num { font-size: 1.35rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الظرف الافتتاحية -->
+    <div id="intro-screen">
+        <div class="envelope-card">
+            <div class="heart-seal">💌</div>
+            <h1 class="intro-title">رسالة خاصة من القلب</h1>
+            <p class="intro-sub">إلى أختي ونصفي الثاني.. 19 عاماً من العمر ونحن معاً في كل خطوة</p>
+            <button class="open-btn" onclick="openCard()">افتحي الرسالة ✨</button>
+        </div>
+    </div>
+
+    <!-- زر التحكم في الموسيقى -->
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <span id="musicIcon">🎵</span>
+                <span id="musicText">تشغيل لحن هادئ</span>
+    </button>
+
+    <!-- المحتوى الرئيسي للكارت -->
+    <div class="container" id="mainContainer">
+        <div class="header">
+            <span class="badge">✨ 19 عاماً من الأخوّة والسند ✨</span>
+            <h1 class="main-heading">أنتِ لستِ مجرد أخت.. أنتِ الحياة</h1>
+            <p class="sub-heading">إلى رفيقة دربي التي لم تترك يدي يوماً</p>
+        </div>
+
+        <!-- عداد الـ 19 سنة -->
+        <div class="counter-box">
+            <div class="counter-title">رحلتنا معاً بالأرقام والحب ❤️</div>
+            <div class="counter-grid">
+                <div class="time-unit">
+                    <span class="time-num">19</span>
+                    <span class="time-label">عاماً معاً</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-num">228</span>
+                    <span class="time-label">شهراً</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-num">6,935</span>
+                    <span class="time-label">يوماً</span>
+                </div>
+                <div class="time-unit">
+                    <span class="time-num">∞</span>
+                    <span class="time-label">من الحب</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- الرسالة الطويلة -->
+        <div class="letter-card">
+            <h2 class="letter-greeting">أختي وحبيبتي،</h2>
+            <div class="letter-body">
+                <p>
+                    اليوم يمر <strong>19 عاماً</strong> على وجودك في حياتي، تسعة عشر عاماً وأنتِ الجزء الأجمل والأصدق في كل أيامي. حين أنظر إلى الوراء، أدرك أنني لم أكن لأتجاوز شيئاً في هذه الدنيا لولا أن الله رزقني بكِ أختاً وسنداً وروحاً تشبهني.
+                </p>
+                <p>
+                    عشنا معاً كل تفاصيل الحياة بحلوها ومرّها؛ مررنا بأسوأ الأيام وأصعب الظروف التي كادت تكسرنا، وتشاركنا الدموع قبل الضحكات. وحتى في تلك اللحظات التي كنا نتشاجر فيها على أتفه الأشياء وتعلو أصواتنا بالخناق، لم يكن يمر وقت طويل إلا ونعود لبعضنا وكأن شيئاً لم يكن؛ لأن ما بيننا أعمق بكثير من أي زعل عابر، ولأنكِ ملجئي الوحيد الذي أهرب إليه من الدنيا كلها.
+                </p>
+                <div class="dad-tribute">
+                    <p>
+                        🤍 ورغم أن فراق <strong>بابا — رحمه الله وغفر له —</strong> ترك في قلوبنا غصة لا تلتئم واشتياقاً لا ينتهي، إلا أن وجودكِ بجانبي كان هو الطبطبة التي أرسلها الله ليجبر كسر قلبي. أشعر دائماً أنه مطمئن علينا في قبره وهو يرانا يداً واحدة، متماسكتين، نحمي بعضنا ونكمل الطريق بالحب والتربية التي زرعها فينا. رحم الله أبانا بقدر ما اشتقنا إليه، وأدامكِ لي عوضاً جميلاً لا يُقدّر بثمن.
+                    </p>
+                </div>
+                <p>
+                    شكراً لأنكِ تتحملين عصبيتي وتقلباتي، شكراً لأنكِ تفهمينني من نظرة عيني دون أن أتكلم، وشكراً لأنكِ لم تتخلي عني في أصعب الأوقات. أعدكِ أن أظل دائماً بجانبكِ، أختكِ وصديقتكِ وأمانكِ مهما كبرنا وتغيرت بنا الظروف.
+                </p>
+                <p>
+                    كل عام وأنتِ بخير يا قطعة من قلبي، وربنا يبارك لي في عمرك ولا يحرمني من وجودك أبداً.
+                </p>
+            </div>
+            <div class="signature-box">
+                <span class="signature-text">أختكِ التي تحبكِ للأبد ❤️</span>
+            </div>
+        </div>
+
+        <!-- زر إرسال عناق -->
+        <div class="hug-section">
+            <button class="hug-btn" onclick="celebrateLove()">اضغطي هنا لإرسال حضن كبير 🫂❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('mainContainer').classList.add('visible');
+            celebrateLove();
+            playSoftMelody();
+        }
+
+        function celebrateLove() {
+            const emojis = ['❤️', '✨', '🤍', '🌸', '🫂'];
+            for (let i = 0; i < 22; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 95 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4500);
+                }, i * 120);
+            }
+        }
+
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+
+        function playSoftMelody() {
+            if (isPlaying) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            isPlaying = true;
+            updateMusicBtn();
+
+            const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+            let step = 0;
+
+            function playNote() {
+                if (!isPlaying) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.2);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.9);
+                step++;
+            }
+
+            playNote();
+            melodyInterval = setInterval(playNote, 1100);
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                isPlaying = false;
+                clearInterval(melodyInterval);
+                if (audioCtx) audioCtx.close();
+            } else {
+                playSoftMelody();
+            }
+            updateMusicBtn();
+        }
+
+        function updateMusicBtn() {
+            const icon = document.getElementById('musicIcon');
+            const text = document.getElementById('musicText');
+            if (isPlaying) {
+                icon.innerText = '⏸️';
+                text.innerText = 'إيقاف اللحن';
+            } else {
+                icon.innerText = '🎵';
+                text.innerText = 'تشغيل لحن هادئ';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+        
